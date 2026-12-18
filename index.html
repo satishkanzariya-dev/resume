@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Satish Kanzariya | Senior React Native Developer</title>
+    <meta name="description" content="Resume of Satish Kanzariya, a JavaScript and React Native developer based in Surat, Gujarat, building and publishing iOS and Android apps." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy: #1e3a5f;
+        --ink: #2b2b2b;
+        --muted: #595959;
+        --line: #d0d5dd;
+        --band: #f4f6f9;
+        --paper: #ffffff;
+        --desk: #5f6875;
+        --todo: #fff2a8;
+        --name-font: "EB Garamond", Georgia, "Times New Roman", serif;
+        --body-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        padding: 20px 16px 40px;
+        background: var(--desk);
+        color: var(--ink);
+        font-family: var(--body-font);
+        font-size: 10.5px;
+        line-height: 1.42;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: var(--navy); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .resume {
+        width: 210mm;
+        max-width: 100%;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 12mm;
+        background: var(--paper);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Header */
+      .masthead {
+        margin-bottom: 11px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--navy);
+        text-align: center;
+      }
+
+      h1 {
+        color: var(--navy);
+        font-family: var(--name-font);
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        line-height: 1.15;
+      }
+
+      .headline {
+        margin: 2px 0 7px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .contact { line-height: 1.6; }
+      .contact .sep { margin: 0 6px; color: var(--line); }
+      .nowrap { white-space: nowrap; }
+
+      /* Sections */
+      .block { margin-bottom: 11px; }
+
+      h2 {
+        margin-bottom: 7px;
+        padding: 4px 10px;
+        border-left: 3px solid var(--navy);
+        background: var(--band);
+        color: var(--navy);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+      }
+
+      /* Snapshot */
+      .snapshot { display: grid; gap: 2px; }
+
+      .snapshot div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .snapshot dt { font-weight: 500; }
+      .snapshot dd { font-weight: 700; text-align: right; white-space: nowrap; }
+
+      /* Profile */
+      .profile strong { color: var(--navy); }
+
+      /* Skills */
+      .skills {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4px 18px;
+      }
+
+      .skills strong { color: var(--navy); }
+
+      /* Work */
+      .job { margin-bottom: 9px; }
+      .job:last-child { margin-bottom: 0; }
+
+      .job-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+      }
+
+      h3 {
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .job-role { font-weight: 600; }
+
+      .job-meta {
+        color: var(--muted);
+        font-size: 9.5px;
+        white-space: nowrap;
+      }
+
+      .job ul { margin-top: 3px; padding-left: 16px; }
+      .job li { margin-bottom: 2px; }
+
+      /* Projects */
+      .projects {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .card {
+        padding: 6px 9px;
+        border: 1px solid var(--line);
+        break-inside: avoid;
+      }
+
+      .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      h4 {
+        color: var(--navy);
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+
+      .card-links { font-size: 9.5px; white-space: nowrap; }
+      .card-tech { margin-bottom: 2px; color: var(--muted); font-size: 9.5px; font-weight: 600; }
+      .card p:last-child { font-size: 10px; line-height: 1.38; }
+
+      /* Awards */
+      .plain-list { list-style: none; }
+      .plain-list li { margin-bottom: 2px; }
+      .plain-list strong { color: var(--navy); }
+
+      .todo { padding: 0 3px; background: var(--todo); color: var(--ink); }
+
+      /* Page actions */
+      .actions {
+        position: fixed;
+        right: 20px;
+        bottom: 24px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .actions button,
+      .actions a {
+        min-width: 120px;
+        min-height: 40px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 4px;
+        background: #1a1a1a;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        color: #fff;
+        font: 600 12px/20px var(--body-font);
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .actions a { background: #2563eb; }
+      .actions a:hover { text-decoration: none; }
+
+      @media screen and (max-width: 760px) {
+        body { padding: 0; font-size: 13px; }
+
+        .resume {
+          width: 100%;
+          min-height: 0;
+          padding: 24px 16px 96px;
+          box-shadow: none;
+        }
+
+        .headline { font-size: 13px; }
+        h2 { font-size: 12px; }
+        h3 { font-size: 15px; }
+        h4 { font-size: 14px; }
+        .job-meta, .card-tech, .card-links, .card p:last-child { font-size: 12.5px; }
+        .skills, .projects { grid-template-columns: 1fr; }
+        .card:last-child:nth-child(odd) { grid-column: auto; }
+
+        .job-line { display: block; }
+        .job-meta { display: block; white-space: normal; }
+
+        .contact .sep, .contact br { display: none; }
+        .contact a, .contact .nowrap { display: block; overflow-wrap: anywhere; }
+
+        .actions {
+          right: 16px;
+          bottom: 16px;
+          left: 16px;
+          flex-direction: row;
+        }
+
+        .actions button, .actions a { flex: 1; }
+      }
+
+      @media print {
+        @page { size: A4; margin: 10mm 12mm; }
+
+        body {
+          padding: 0;
+          background: #fff;
+          font-size: 10.5px;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .resume {
+          width: 100%;
+          min-height: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+
+        h2 { break-after: avoid; }
+        li { break-inside: avoid; }
+        .actions { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="resume">
+      <header class="masthead">
+        <h1>Satish Kanzariya</h1>
+        <p class="headline">Senior React Native Developer | Mobile Application Engineer</p>
+        <p class="headline">4.5+ Years | iOS | Android | tvOS | TypeScript</p>
+        <p class="contact">
+          <a href="mailto:Satishkanjariya65@gmail.com">Satishkanjariya65@gmail.com</a><span class="sep">|</span><span class="nowrap">Surat, Gujarat, India</span><br />
+          <a href="https://www.linkedin.com/in/kanzariya-satish">linkedin.com/in/kanzariya-satish</a>
+        </p>
+      </header>
+
+      <section class="block">
+        <h2>Experience Snapshot</h2>
+        <dl class="snapshot">
+          <div><dt>Total Professional Experience:</dt><dd>4.5+ Years</dd></div>
+          <div><dt>Mobile Development (React Native, iOS and Android):</dt><dd>4.5+ Years</dd></div>
+          <div><dt>App Store and Google Play Publishing:</dt><dd>Experienced</dd></div>
+          <div><dt>Team Leadership and Training:</dt><dd>Experienced</dd></div>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2>Profile</h2>
+        <p class="profile"><strong>React Native developer</strong> with <strong>4.5+ years</strong> of experience building and publishing <strong>iOS and Android</strong> apps across social, health, sports, media, and real estate products. Works in <strong>React Native, TypeScript, JavaScript, and Node.js</strong>, with hands-on experience in offline storage, subscriptions, real-time chat, and live streaming. Has worked on <strong>million-user apps</strong> in news, media, and education. Handles store releases, contributes to <strong>CI/CD with Fastlane</strong>, resolves app rejections, and leads and trains developers.</p>
+      </section>
+
+      <section class="block">
+        <h2>Skills</h2>
+        <div class="skills">
+          <p><strong>Web:</strong> React.js, Next.js, TypeScript, JavaScript, HTML, CSS, server-side rendering, REST, GraphQL, code splitting</p>
+          <p><strong>Mobile:</strong> React Native, TypeScript, React Navigation, Redux Toolkit, React Query, Hermes, native modules, Fastlane, Jest, Detox, Maestro, Git, Xcode, Android Studio, React Native New Architecture, native iOS (Swift), native Android (Kotlin), deep linking, app performance optimization, automated testing</p>
+          <p><strong>OTT and TV:</strong> HLS, DASH, DRM, Widevine, PlayReady, Chromecast, AirPlay, Apple TV, Android TV, Fire TV</p>
+          <p><strong>Delivery:</strong> hands-on coding, release management, production monitoring, backward-compatible code, AI-assisted coding, architecture, mentoring, code review, Agile, CI/CD, GitHub Actions, Sentry, Firebase, Figma, Postman, Jira</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Work Experience</h2>
+
+        <article class="job">
+          <div class="job-line">
+            <h3>Logicwind Solutions LLP</h3>
+            <span class="job-meta">Surat, Gujarat</span>
+          </div>
+          <div class="job-line">
+            <span class="job-role">JavaScript Developer</span>
+            <span class="job-meta">February 2025 &ndash; Present</span>
+          </div>
+          <ul>
+            <li>Work on <strong>million-user production apps</strong> across news, media, and education, where stability, performance, and release quality directly affect a large audience.</li>
+            <li>Build and maintain <strong>React Native</strong> (TypeScript) iOS and Android apps for a multi-client media platform, covering a news app, faith and advocacy content apps, and a creator community app, all on one shared codebase powering 5+ client applications.</li>
+            <li>Develop JSON-driven modular pages, <strong>GraphQL</strong> and <strong>React Query</strong> data layers, inline and floating <strong>video and audio players</strong> with live-stream handling, deep links, multi-language support, and <strong>Stripe</strong> subscriptions, with <strong>Google and Apple sign-in</strong> and <strong>JWT</strong> session refresh.</li>
+            <li>Develop and contribute to <strong>4 open-source React Native SDKs</strong> published on <strong>npm</strong> (MIT), covering <strong>analytics</strong>, app lifecycle, status bar handling, and <strong>Apple TV keyboard</strong> input, reused across the company's apps.</li>
+            <li>Build and support <strong>Apple TV (tvOS)</strong>, <strong>Android TV</strong>, and <strong>Fire TV</strong> apps with <strong>react-native-tvos</strong>, covering remote and focus navigation, TV keyboard input, and analytics tracking on every platform.</li>
+            <li>Train and mentor interns and junior developers on React Native, TypeScript, code review, Git workflow, and release practices, helping them become productive on live client projects.</li>
+            <li>Ship releases through <strong>Bitbucket Pipelines</strong> with <strong>Sonar</strong> quality gates, <strong>Sentry</strong> and <strong>Firebase Crashlytics</strong> monitoring, and <strong>CodePush</strong> over-the-air updates; moved push notifications from OneSignal to AppsOnAir AppPush.</li>
+            <li>Harden apps for security and privacy: patched vulnerable dependencies, rotated Sentry credentials, kept Firebase App Check debug tokens out of the repo and bundle, and added user consent gating for analytics, ads, and embeds.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-line">
+            <h3>Jnext Services Pvt Ltd</h3>
+            <span class="job-meta">Surat, Gujarat</span>
+          </div>
+          <div class="job-line">
+            <span class="job-role">Sr. React Native Developer</span>
+            <span class="job-meta">August 2023 &ndash; February 2025</span>
+          </div>
+          <ul>
+            <li>Led and trained developers, and ran <strong>Scrum</strong> ceremonies and <strong>KPI reporting</strong> for the team.</li>
+            <li>Published apps and resolved rejection issues on the <strong>Google Play Console</strong> and <strong>Apple App Store</strong>.</li>
+            <li>Contributed to <strong>CI/CD</strong> by integrating <strong>Fastlane</strong> to automate iOS and Android build and release workflows.</li>
+            <li>Contributed to team decisions on best practices and tooling, using <strong>Sonar</strong> and <strong>Husky</strong> to support code quality.</li>
+            <li>Maintained existing applications and identified improvements to performance and user experience.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-line">
+            <h3>Narola Solutions LLP</h3>
+            <span class="job-meta">Surat, Gujarat</span>
+          </div>
+          <div class="job-line">
+            <span class="job-role">Software Engineer</span>
+            <span class="job-meta">February 2022 &ndash; August 2023</span>
+          </div>
+          <ul>
+            <li>Designed and developed <strong>React Native</strong> applications for iOS and Android.</li>
+            <li>Worked with product managers, designers, and developers to deliver features.</li>
+            <li>Used <strong>Git</strong> for version control and collaborated through Agile development practices.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="block">
+        <h2>Project Experience</h2>
+        <div class="projects">
+          <article class="card">
+            <div class="card-top">
+              <h4>White-Label Media Platform</h4>
+            </div>
+            <p class="card-tech">React Native, TypeScript, GraphQL, React Query, Firebase, Stripe</p>
+            <p>Engineered one shared React Native codebase that ships multiple branded client apps, with JSON-driven page rendering, video and audio players, live streams, subscriptions, and deep linking.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>News and Live Video App</h4>
+            </div>
+            <p class="card-tech">React Native, TypeScript, GraphQL, Firebase, Sentry</p>
+            <p>Built features for a news app with live video and a mini-player, push-notification topic recovery, location-based weather, ads, and privacy consent management. Shipped regular production releases.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Video Learning and Subscription Apps</h4>
+            </div>
+            <p class="card-tech">React Native, TypeScript, Stripe, Algolia, Segment, Contentful</p>
+            <p>Developed content apps with search, managed content, analytics, Google and Apple sign-in, Stripe payments, and push notifications.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Community and Live Chat Apps</h4>
+            </div>
+            <p class="card-tech">React Native, TypeScript, Firebase, Node.js, PHP</p>
+            <p>Built social features including community groups, real-time live chat, follows and posts, live streaming, and secure token-refresh login, plus responsive phone and tablet layouts.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Smart TV Apps</h4>
+            </div>
+            <p class="card-tech">react-native-tvos, MobX, GraphQL, Firebase, CodePush</p>
+            <p>Built Apple TV, Android TV, and Fire TV apps with remote and focus navigation, a native TV keyboard, analytics, and over-the-air updates.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Open-Source React Native SDKs</h4>
+            </div>
+            <p class="card-tech">React Native, TypeScript, Kotlin, Swift, npm</p>
+            <p>Developed and contributed to MIT-licensed libraries on npm for analytics, app exit, status bar height, and Apple TV keyboard input, reused across company apps.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Healthcare Booking App</h4>
+            </div>
+            <p class="card-tech">React Native, PHP backend</p>
+            <p>Built doctor discovery and appointment booking for patients, with schedule and profile management for doctors.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Offline Music, Podcast, and Affirmation Apps</h4>
+            </div>
+            <p class="card-tech">React Native, PHP backend, local database</p>
+            <p>Built apps from scratch with Google and Apple sign-in, downloads, playlists, offline playback, PDF viewing, category-based content, subscriptions, themes, and dynamic fonts.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Sports Information App</h4>
+            </div>
+            <p class="card-tech">React Native, TypeScript, Node.js backend</p>
+            <p>Led the team and development of an app with fixtures, results, form guides, news, and bookmaker odds, published on the App Store and Google Play.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h4>Social and Real Estate App</h4>
+            </div>
+            <p class="card-tech">React Native, Node.js backend</p>
+            <p>Built the app and backend for a social and real estate reselling product, including local database management and authentication.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Honors &amp; Awards</h2>
+        <ul class="plain-list">
+          <li><strong>Ultimate Performer</strong> &mdash; Monthly award, received multiple times, Logicwind Solutions LLP</li>
+          <li><strong>Rising Star</strong> &mdash; Monthly award, received multiple times, Logicwind Solutions LLP</li>
+          <li><strong>Employee of the Month</strong> &mdash; February 2024, Jnext Services Pvt Ltd</li>
+          <li><strong>Employee of the Month</strong> &mdash; March 2023, Narola Solutions LLP</li>
+          <li><strong>2nd Rank, Date Your Code Mate</strong> &mdash; Explorica 2020, SS Agrawal College, Navsari</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Education</h2>
+        <div class="job-line">
+          <p><strong>Master of Computer Applications</strong> &mdash; Veer Narmad South Gujarat University, Surat (CGPA 7.30)</p>
+          <span class="job-meta">2022</span>
+        </div>
+      </section>
+    </main>
+
+    <nav class="actions" aria-label="Resume actions">
+      <button type="button" onclick="window.print()">Save as PDF</button>
+      <a href="mailto:Satishkanjariya65@gmail.com">Email Me</a>
+    </nav>
+
+    <script>
+      var pageTitle = document.title;
+      window.addEventListener("beforeprint", function () {
+        var d = new Date();
+        var month = d.toLocaleString("en-US", { month: "long" }).toUpperCase();
+        var day = String(d.getDate()).padStart(2, "0");
+        document.title = "SATISH_KANZARIYA_RESUME_" + day + "_" + month + "_" + d.getFullYear();
+      });
+      window.addEventListener("afterprint", function () {
+        document.title = pageTitle;
+      });
+    </script>
+  </body>
+</html>
